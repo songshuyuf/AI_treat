@@ -1,0 +1,75 @@
+api:
+  cors_enabled: true
+  debug: false
+  host: localhost
+  port: 8000
+  rate_limit:
+    requests_per_minute: 60
+audio:
+  bit_depth: 16
+  buffer_size: 1024
+  channels: 1
+  compression_enabled: false
+  format: wav
+  sample_rate: 44100
+database:
+  connection_timeout: 30
+  database: brain_data
+  host: localhost
+  max_connections: 10
+  password: ''
+  port: 5432
+  username: postgres
+eeg:
+  artifact_detection_enabled: true
+  channels:
+  - Fp1
+  - Fp2
+  - F3
+  - F4
+  - C3
+  - C4
+  - P3
+  - P4
+  - O1
+  - O2
+  default_filters:
+    highpass:
+      freq: 0.5
+      order: 4
+    lowpass:
+      freq: 100
+      order: 4
+    notch:
+      freq: 50
+      quality: 30
+  impedance_threshold: 50.0
+  sample_rate: 500
+logging:
+  backup_count: 5
+  console_enabled: true
+  file_enabled: true
+  file_path: ./logs/brain_data.log
+  format: '%(asctime)s - %(name)s - %(levelname)s - %(message)s'
+  level: INFO
+  max_file_size_mb: 100
+processing:
+  analysis_enabled: true
+  chunk_size: 1000
+  enable_gpu: false
+  max_workers: 4
+  memory_limit_gb: 8.0
+storage:
+  backup_enabled: true
+  base_path: ./data
+  compression_enabled: true
+  max_file_size_mb: 1024
+  retention_days: 365
+video:
+  codec: h264
+  compression_enabled: true
+  format: mp4
+  fps: 30.0
+  height: 1080
+  quality: 80
+  width: 1920
